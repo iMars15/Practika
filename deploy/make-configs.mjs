@@ -60,13 +60,12 @@ for (const node of nodes) {
   enrollment.push({ id: node.id, url: node.url, token: credential });
   json(join(folder, 'agent.json'), {
     id: node.id, bind: node.ip, port: 9100, capacity: 8, token: credential,
-    tls: { certFile: '/etc/bare-cluster-agent/agent.crt', keyFile: '/etc/bare-cluster-agent/agent.key' }
+    tls: { certFile: 'agent.crt', keyFile: 'agent.key' }
   });
 }
 json(join(controller, 'controller.json'), {
   bind: '127.0.0.1', port: 8080, adminToken: token(),
-  agentCaFile: '/etc/bare-cluster-controller/ca.crt',
-  stateFile: '/var/lib/bare-cluster/controller-state.json',
+  agentCaFile: 'ca.crt',
   defaultReplicas: 2, minReplicas: 1, maxReplicas: 16,
   autoscale: { enabled: true, targetRpsPerReplica: 12, windowMs: 5000, downWindows: 3 },
   workload: { iterations: 16000 }, nodes: [enrollment[0]]
