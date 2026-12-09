@@ -2,8 +2,8 @@
   "bind": "127.0.0.1",
   "port": 8080,
   "adminToken": "REPLACE_WITH_A_RANDOM_CONTROLLER_TOKEN",
-  "agentCaFile": "/etc/bare-cluster-controller/ca.crt",
-  "stateFile": "/var/lib/bare-cluster/controller-state.json",
+  "agentCaFile": "ca.crt",
+
   "defaultReplicas": 2,
   "minReplicas": 1,
   "maxReplicas": 12,

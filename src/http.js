@@ -2,6 +2,7 @@ import http from 'node:http';
 import https from 'node:https';
 import { timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 
 export class HttpError extends Error {
   constructor(status, message) {
@@ -64,7 +65,15 @@ export async function readJson(req) {
 
 export async function readConfig() {
   requireThat(process.argv[2], 'Usage: node <service>.js <config.json>');
-  return JSON.parse(await readFile(process.argv[2], 'utf8'));
+  const path = resolve(process.argv[2]);
+  const config = JSON.parse(await readFile(path, 'utf8'));
+  const directory = dirname(path);
+  if (config.tls) {
+    config.tls.certFile = resolve(directory, config.tls.certFile);
+    config.tls.keyFile = resolve(directory, config.tls.keyFile);
+  }
+  if (config.agentCaFile) config.agentCaFile = resolve(directory, config.agentCaFile);
+  return config;
 }
 
 export async function serve(config, handler) {
