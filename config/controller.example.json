@@ -1,0 +1,25 @@
+{
+  "bind": "127.0.0.1",
+  "port": 8080,
+  "adminToken": "REPLACE_WITH_A_RANDOM_CONTROLLER_TOKEN",
+  "agentCaFile": "/etc/bare-cluster-controller/ca.crt",
+  "stateFile": "/var/lib/bare-cluster/controller-state.json",
+  "defaultReplicas": 2,
+  "minReplicas": 1,
+  "maxReplicas": 12,
+  "reconcileMs": 1000,
+  "autoscale": {
+    "enabled": true,
+    "targetRpsPerReplica": 12,
+    "windowMs": 5000,
+    "downWindows": 3
+  },
+  "workload": { "iterations": 16000 },
+  "nodes": [
+    {
+      "id": "node-a",
+      "url": "https://10.0.0.11:9100",
+      "token": "REPLACE_WITH_A_RANDOM_TOKEN_FOR_NODE_A"
+    }
+  ]
+}

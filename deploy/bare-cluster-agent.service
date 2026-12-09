@@ -1,0 +1,25 @@
+[Unit]
+Description=Bare Cluster Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=barecluster-agent
+Group=barecluster-agent
+WorkingDirectory=/opt/bare-cluster
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node /opt/bare-cluster/src/agent.js /etc/bare-cluster-agent/agent.json
+Restart=always
+RestartSec=2
+TimeoutStopSec=7
+KillMode=control-group
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

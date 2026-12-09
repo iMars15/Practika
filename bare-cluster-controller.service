@@ -1,0 +1,25 @@
+[Unit]
+Description=Bare Cluster Controller
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=barecluster-controller
+Group=barecluster-controller
+StateDirectory=bare-cluster
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/bare-cluster
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node /opt/bare-cluster/src/controller.js /etc/bare-cluster-controller/controller.json
+Restart=always
+RestartSec=2
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

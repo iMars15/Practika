@@ -1,0 +1,13 @@
+{
+  "name": "node-bare-cluster",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "controller": "node src/controller.js",
+    "agent": "node src/agent.js",
+    "test": "node --test",
+    "demo": "node --test test/cluster.test.js"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "node-a",
+  "bind": "10.0.0.11",
+  "port": 9100,
+  "capacity": 8,
+  "token": "REPLACE_WITH_A_RANDOM_TOKEN_FOR_NODE_A",
+  "tls": {
+    "certFile": "/etc/bare-cluster-agent/agent.crt",
+    "keyFile": "/etc/bare-cluster-agent/agent.key"
+  }
+}
